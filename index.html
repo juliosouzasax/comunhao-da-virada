@@ -157,13 +157,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px;line-
 var API_URL = 'https://script.google.com/macros/s/AKfycbznBlhDgpkn5NRiDc8PVM11x-BdK6pqst3JFR5D8gs0pXvS4hBZvu3vcrDdWZjBAtjXJA/exec';
 
 var FALLBACK_ITEMS = [
-  ['carne','Carnes','Carne','1 kg',12,1],['linguica','Carnes','Linguiça','1 kg',6,.5],
-  ['coracao','Carnes','Coração temperado','1 kg',2,1],['asa','Carnes','Asa temperada','1 kg',3,1],
-  ['arroz','Acompanhamentos','Arroz','2 kg',2,1],['farofa','Acompanhamentos','Farofa','1 kg',3,.5],
-  ['molho','Acompanhamentos','Molho à campanha','pote grande',3,.5],['pao-de-alho','Acompanhamentos','Pão de alho','pacote',6,.5],
-  ['queijo-coalho','Acompanhamentos','Queijo coalho','pacote',4,.5],['carvao','Acompanhamentos','Carvão','saco',2,1],
-  ['refrigerante','Bebidas','Refrigerante','2 L',10,.5],['suco','Bebidas','Suco','2 L',4,.5],
-  ['agua','Bebidas','Água','pack',2,.5]
+  ['carne','Carnes','Carne','1 kg',10,1], ['linguica','Carnes','Linguiça','1 kg',4,1],
+  ['coracao','Carnes','Coração temperado','1 kg',2,1], ['asa','Carnes','Asa temperada','1 kg',2,1],
+  ['arroz','Acompanhamentos','Arroz','2 kg',2,1], ['farofa','Acompanhamentos','Farofa','1 kg',2,1],
+  ['molho','Acompanhamentos','Molho à campanha','pote grande',2,1], ['pao-de-alho','Acompanhamentos','Pão de alho','2 pacotes',4,1],
+  ['queijo-coalho','Acompanhamentos','Queijo coalho','2 pacotes',2,1], ['carvao','Acompanhamentos','Carvão','saco',2,1],
+  ['refrigerante','Bebidas','Refrigerante','2 garrafas de 2 L',5,1], ['suco','Bebidas','Suco','2 garrafas de 2 L',2,1],
+  ['agua','Bebidas','Água','2 packs',1,1]
 ].map(function(a){return{id:a[0],category:a[1],name:a[2],unit:a[3],slots:a[4],quota:a[5],taken:0,remaining:a[4],names:[]};});
 
 var state = {items:FALLBACK_ITEMS,totalQuotas:40,assumedQuotas:0};

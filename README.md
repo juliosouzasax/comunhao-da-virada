@@ -45,16 +45,16 @@ Cada família informa nome, adultos e crianças antes de escolher o que levar. S
 
 | Categoria | Item | Vaga | Vagas | Cota por vaga |
 |---|---|---|---:|---:|
-| Carnes | Carne (sem especificar corte) | 1 kg | 12 | 1 |
-| Carnes | Linguiça | 1 kg | 6 | 0,5 |
+| Carnes | Carne (sem especificar corte) | 1 kg | 10 | 1 |
+| Carnes | Linguiça | 1 kg | 4 | 1 |
 | Carnes | Coração temperado | 1 kg | 2 | 1 |
-| Carnes | Asa temperada | 1 kg | 3 | 1 |
+| Carnes | Asa temperada | 1 kg | 2 | 1 |
 | Acompanhamentos | Arroz | 2 kg | 2 | 1 |
-| Acompanhamentos | Farofa | 1 kg | 3 | 0,5 |
-| Acompanhamentos | Molho à campanha | pote grande | 3 | 0,5 |
-| Acompanhamentos | Pão de alho | pacote | 6 | 0,5 |
-| Acompanhamentos | Queijo coalho | pacote | 4 | 0,5 |
+| Acompanhamentos | Farofa | 1 kg | 2 | 1 |
+| Acompanhamentos | Molho à campanha | pote grande | 2 | 1 |
+| Acompanhamentos | Pão de alho | 2 pacotes | 4 | 1 |
+| Acompanhamentos | Queijo coalho | 2 pacotes | 2 | 1 |
 | Acompanhamentos | Carvão | saco | 2 | 1 |
-| Bebidas | Refrigerante | 2 L | 10 | 0,5 |
-| Bebidas | Suco | 2 L | 4 | 0,5 |
-| Bebidas | Água | pack | 2 | 0,5 |
+| Bebidas | Refrigerante | 2 garrafas de 2 L | 5 | 1 |
+| Bebidas | Suco | 2 garrafas de 2 L | 2 | 1 |
+| Bebidas | Água | 2 packs | 1 | 1 |
