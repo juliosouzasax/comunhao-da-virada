@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comunhão da Virada — Rede Vinicius e Larissa</title>
+<meta name="description" content="Comunhão de final de ano da Rede Vinicius e Larissa. Escolha o que levar por cotas da sua família.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d09;--card:#1d150e;--card2:#251a10;--gold:#c9a45c;--gold2:#e6c987;--cream:#f3e9d2;--muted:#b8a888;--line:#4a3823;--ok:#8fce7a;--bad:#e08a7a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#2b1d10 0,var(--bg) 55%);color:var(--cream);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 120px}
+.hero{text-align:center;padding:28px 8px 8px}
+.eyebrow{letter-spacing:.35em;font-size:11px;color:var(--gold);text-transform:uppercase}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(42px,11vw,64px);line-height:1.02;margin:12px 0 6px;color:var(--cream);font-weight:600}
+.sub{color:var(--gold2);font-family:"Cormorant Garamond",Georgia,serif;font-size:22px}
+.meta{margin:16px auto 0;max-width:460px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(37,26,16,.65);line-height:1.55;font-size:15px}
+.meta b{color:var(--gold2)}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:30px 0 4px;color:var(--gold2)}
+.hint{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+input[type=text],input[type=password]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#140e08;color:var(--cream);font-size:16px;outline:none}
+input:focus{border-color:var(--gold)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:#140e08;border:1px solid var(--line);border-radius:12px;padding:6px}
+.stepper button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--gold2);font-size:22px;cursor:pointer}
+.stepper output{font-size:20px;font-weight:700;min-width:32px;text-align:center}
+.quota-line{margin-top:14px;font-size:15px}.quota-line b{color:var(--gold2)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.filters button{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
+.filters button.on{background:var(--gold);color:#1d150e;border-color:var(--gold);font-weight:700}
+.cat{font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold);font-size:24px;margin:22px 0 10px;letter-spacing:.04em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.item.full{opacity:.55}
+.item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.item-name{font-weight:700;font-size:17px}
+.item-unit{color:var(--gold);font-size:13px;margin-top:2px}
+.slots{color:var(--gold2);font-size:13px;white-space:nowrap;padding-top:3px}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.names span{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;color:var(--muted)}
+.pick{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.pick small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:20px;cursor:pointer}
+.qty button:disabled{opacity:.3;cursor:not-allowed}
+.qty output{font-size:18px;font-weight:700;min-width:22px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(18,13,9,.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.bar-in{max-width:680px;margin:0 auto}
+.progress{height:8px;background:#2b1d10;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .25s}
+.bar-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar-row p{margin:0;font-size:14px;color:var(--muted)} .bar-row b{color:var(--cream)}
+.cta{border:0;background:var(--gold);color:#1d150e;font-weight:800;font-size:16px;border-radius:14px;padding:14px 20px;cursor:pointer;white-space:nowrap}
+.cta:disabled{opacity:.35;cursor:not-allowed}
+.msg{display:none;border-radius:14px;padding:14px 16px;margin:16px 0;line-height:1.5;font-size:15px}
+.msg.err{display:block;background:#3a1d16;border:1px solid #7a3b2c;color:#f2c4b8}
+.msg.ok{display:block;background:#1d3018;border:1px solid #446b38;color:#cfe8c4}
+.summary{display:none}.summary.show{display:block}
+.summary ul{margin:10px 0;padding-left:20px;line-height:1.7}
+.ghost{width:100%;margin-top:12px;background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:14px;padding:13px;font-size:15px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--gold2)} .stat span{color:var(--muted);font-size:13px}
+.family{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.family h3{margin:0 0 4px;font-size:17px}.family p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px;line-height:1.6}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Rede Vinicius e Larissa</div>
+    <h1>Comunhão<br>da Virada</h1>
+    <div class="sub">Comunhão de final de ano</div>
+    <div class="meta">
+      <b>Dia 01, após o culto da virada</b><br>
+      Rua Evaristo de Morais, 320<br>
+      Casa do Julio e da Michelle
+    </div>
+  </header>
+
+  <main id="participant">
+    <div id="setupMsg" class="msg"></div>
+
+    <section id="confirmedBox" class="summary panel">
+      <h2 style="margin-top:0">Obrigado!</h2>
+      <p class="hint">Sua contribuição está confirmada. Tire um print para lembrar.</p>
+      <div id="confirmedText"></div>
+      <button class="ghost" id="cancelBtn" type="button">Cancelar minha confirmação</button>
+    </section>
+
+    <section id="formBox">
+      <h2>Quem vai?</h2>
+      <p class="hint">Informe sua família antes de escolher. Somente adultos assumem cotas: <b>1 adulto = 1 cota</b>. Crianças não contam para as cotas, só para sabermos quantas pessoas vêm. Você confirma ao completar exatamente as suas cotas.</p>
+      <div class="panel">
+        <label for="name">Seu nome</label>
+        <input id="name" type="text" autocomplete="name" placeholder="Ex.: Julio e Michelle">
+        <div class="people">
+          <div>
+            <label>Adultos</label>
+            <div class="stepper"><button type="button" data-people="adults" data-d="-1">−</button><output id="adultsOut">1</output><button type="button" data-people="adults" data-d="1">+</button></div>
+          </div>
+          <div>
+            <label>Crianças</label>
+            <div class="stepper"><button type="button" data-people="children" data-d="-1">−</button><output id="childrenOut">0</output><button type="button" data-people="children" data-d="1">+</button></div>
+          </div>
+        </div>
+        <p class="quota-line">Sua família tem <b id="quotaText">1 cota</b>.</p>
+      </div>
+
+      <h2>O que você vai levar?</h2>
+      <p class="hint" id="listHint">Carregando a lista…</p>
+      <div class="filters" id="filters"></div>
+      <div id="items"></div>
+    </section>
+  </main>
+
+  <main id="dashboard" class="hidden">
+    <h2>Dashboard</h2>
+    <p class="hint">Acesso restrito ao Julio e ao Vinicius.</p>
+    <div id="dashMsg" class="msg"></div>
+    <section id="dashLogin" class="panel">
+      <label for="dashCode">Código de acesso</label>
+      <input id="dashCode" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••">
+      <button class="cta" id="dashBtn" type="button" style="width:100%;margin-top:14px">Abrir dashboard</button>
+    </section>
+    <section id="dashContent" class="hidden">
+      <div class="stats" id="dashStats"></div>
+      <h2>Famílias confirmadas</h2>
+      <div id="dashFamilies"></div>
+      <h2>O que ainda falta</h2>
+      <div id="dashMissing"></div>
+      <button class="ghost" id="dashRefresh" type="button">Atualizar</button>
+    </section>
+  </main>
+
+  <footer>Rede Vinicius e Larissa · Comunhão da Virada<br>“Recebei-vos uns aos outros.” Romanos 15:7</footer>
+</div>
+
+<div class="bar" id="quotaBar">
+  <div class="bar-in">
+    <div class="progress"><i id="progressFill"></i></div>
+    <div class="bar-row">
+      <p id="barText"><b>0</b> de 1 cota escolhida</p>
+      <button class="cta" id="confirmBtn" type="button" disabled>Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Depois de implantar o Apps Script como Web App, cole aqui a URL /exec.
+var API_URL = 'https://script.google.com/macros/s/AKfycbznBlhDgpkn5NRiDc8PVM11x-BdK6pqst3JFR5D8gs0pXvS4hBZvu3vcrDdWZjBAtjXJA/exec';
+
+var FALLBACK_ITEMS = [
+  ['carne','Carnes','Carne','1 kg',12,1],['linguica','Carnes','Linguiça','1 kg',6,.5],
+  ['coracao','Carnes','Coração temperado','1 kg',2,1],['asa','Carnes','Asa temperada','1 kg',3,1],
+  ['arroz','Acompanhamentos','Arroz','2 kg',2,1],['farofa','Acompanhamentos','Farofa','1 kg',3,.5],
+  ['molho','Acompanhamentos','Molho à campanha','pote grande',3,.5],['pao-de-alho','Acompanhamentos','Pão de alho','pacote',6,.5],
+  ['queijo-coalho','Acompanhamentos','Queijo coalho','pacote',4,.5],['carvao','Acompanhamentos','Carvão','saco',2,1],
+  ['refrigerante','Bebidas','Refrigerante','2 L',10,.5],['suco','Bebidas','Suco','2 L',4,.5],
+  ['agua','Bebidas','Água','pack',2,.5]
+].map(function(a){return{id:a[0],category:a[1],name:a[2],unit:a[3],slots:a[4],quota:a[5],taken:0,remaining:a[4],names:[]};});
+
+var state = {items:FALLBACK_ITEMS,totalQuotas:40,assumedQuotas:0};
+var people = {adults:1,children:0};
+var picks = {};
+var filter = 'Todos';
+var apiReady = API_URL.indexOf('http') === 0;
+var dashCode = '';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmt(n){return String(Math.round(n*100)/100).replace('.',',');}
+function quotas(){return people.adults;}
+function pickedQuotas(){return state.items.reduce(function(s,it){return s+(picks[it.id]||0)*it.quota;},0);}
+function showMsg(id,text,kind){var el=document.getElementById(id);el.textContent=text||'';el.className='msg'+(text?' '+kind:'');}
+
+async function apiGet(){
+  var r = await fetch(API_URL + '?action=state', {method:'GET'});
+  return r.json();
+}
+async function apiPost(payload){
+  // text/plain evita preflight CORS no Apps Script.
+  var r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)});
+  return r.json();
+}
+
+function renderFilters(){
+  var cats=['Todos'].concat(state.items.map(function(i){return i.category;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  document.getElementById('filters').innerHTML=cats.map(function(c){
+    return '<button type="button" class="'+(filter===c?'on':'')+'" data-filter="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join('');
+}
+function renderItems(){
+  var html='', lastCat='';
+  state.items.forEach(function(it){
+    if(filter!=='Todos' && it.category!==filter) return;
+    if(it.category!==lastCat){html+='<div class="cat">'+esc(it.category)+'</div>';lastCat=it.category;}
+    var qty=picks[it.id]||0, full=it.remaining<=0;
+    var canAdd = !full && qty<it.remaining && pickedQuotas()+it.quota<=quotas()+0.001;
+    html+='<article class="item'+(full?' full':'')+'">'
+      +'<div class="item-top"><div><div class="item-name">'+esc(it.name)+'</div>'
+      +'<div class="item-unit">'+esc(it.unit)+' · vale '+fmt(it.quota)+(it.quota===1?' cota':' cota')+'</div></div>'
+      +'<div class="slots">'+(full?'Completo':it.remaining+' vaga'+(it.remaining===1?'':'s')+' livre'+(it.remaining===1?'':'s'))+'</div></div>'
+      +(it.names&&it.names.length?'<div class="names">'+it.names.map(function(n){return '<span>'+esc(n)+'</span>';}).join('')+'</div>':'')
+      +'<div class="pick"><small>'+(qty?'Você leva '+qty+' × '+esc(it.unit):'Toque em + para levar')+'</small>'
+      +'<div class="qty"><button type="button" data-pick="'+it.id+'" data-d="-1" '+(qty?'':'disabled')+'>−</button>'
+      +'<output>'+qty+'</output>'
+      +'<button type="button" data-pick="'+it.id+'" data-d="1" '+(canAdd?'':'disabled')+'>+</button></div></div></article>';
+  });
+  document.getElementById('items').innerHTML=html;
+  document.getElementById('listHint').textContent =
+    fmt(state.assumedQuotas||0)+' de 40 cotas já assumidas. Quantidades calculadas para 50 pessoas.';
+}
+function renderBar(){
+  var q=quotas(), p=pickedQuotas(), left=Math.round((q-p)*100)/100;
+  document.getElementById('adultsOut').textContent=people.adults;
+  document.getElementById('childrenOut').textContent=people.children;
+  document.getElementById('quotaText').textContent=fmt(q)+(q===1?' cota':' cotas');
+  document.getElementById('progressFill').style.width=(q?Math.min(100,p/q*100):0)+'%';
+  document.getElementById('barText').innerHTML = left>0
+    ? '<b>'+fmt(p)+'</b> de '+fmt(q)+' cotas · faltam '+fmt(left)
+    : '<b>Cotas completas</b> · '+fmt(p)+' de '+fmt(q);
+  document.getElementById('confirmBtn').disabled = !(apiReady && left===0 && document.getElementById('name').value.trim().length>=2);
+}
+function renderAll(){renderFilters();renderItems();renderBar();}
+
+async function loadState(){
+  if(!apiReady){
+    showMsg('setupMsg','Pré-visualização: a lista ainda não está ligada ao sistema de confirmações.','err');
+    renderAll(); return;
+  }
+  try{
+    var data=await apiGet();
+    if(!data.ok) throw new Error(data.error||'Erro');
+    state=data; renderAll();
+  }catch(e){
+    showMsg('setupMsg','Não consegui carregar a lista agora. Verifique sua internet e recarregue a página.','err');
+    renderAll();
+  }
+}
+
+function showConfirmed(saved){
+  document.getElementById('formBox').classList.add('hidden');
+  document.getElementById('quotaBar').classList.add('hidden');
+  var box=document.getElementById('confirmedBox'); box.classList.add('show');
+  var lines=Object.keys(saved.picks||{}).map(function(id){
+    var it=state.items.filter(function(i){return i.id===id;})[0];
+    return '<li>'+esc(it?it.name:id)+' — '+(saved.picks[id])+' × '+esc(it?it.unit:'')+'</li>';
+  }).join('');
+  document.getElementById('confirmedText').innerHTML =
+    '<p><b>'+esc(saved.name)+'</b> · '+saved.adults+' adulto(s), '+saved.children+' criança(s) · '+fmt(saved.quotas)+' cotas</p><ul>'+lines+'</ul>';
+}
+
+document.addEventListener('click',function(ev){
+  var f=ev.target.closest('[data-filter]');
+  if(f){filter=f.dataset.filter;renderAll();return;}
+  var p=ev.target.closest('[data-people]');
+  if(p){
+    var k=p.dataset.people;
+    people[k]=Math.max(k==='adults'?1:0,Math.min(20,people[k]+Number(p.dataset.d)));
+    // Se as cotas diminuírem abaixo do já escolhido, limpa as escolhas.
+    if(pickedQuotas()>quotas()) picks={};
+    renderAll();return;
+  }
+  var b=ev.target.closest('[data-pick]');
+  if(b && !b.disabled){
+    var id=b.dataset.pick;
+    picks[id]=Math.max(0,(picks[id]||0)+Number(b.dataset.d));
+    if(!picks[id]) delete picks[id];
+    renderAll();
+  }
+});
+document.getElementById('name').addEventListener('input',renderBar);
+
+document.getElementById('confirmBtn').addEventListener('click',async function(){
+  var btn=this; btn.disabled=true; btn.textContent='Confirmando…';
+  showMsg('setupMsg','','');
+  try{
+    var data=await apiPost({action:'confirm',name:document.getElementById('name').value,
+      adults:people.adults,children:people.children,picks:picks});
+    if(!data.ok) throw new Error(data.error||'Não foi possível confirmar.');
+    state=data.state;
+    var saved={token:data.token,name:data.name,adults:data.adults,children:data.children,quotas:data.quotas,picks:data.picks};
+    localStorage.setItem('comunhaoVirada',JSON.stringify(saved));
+    showConfirmed(saved);
+  }catch(e){
+    showMsg('setupMsg',e.message,'err');
+    btn.textContent='Confirmar'; loadState();
+  }
+});
+document.getElementById('cancelBtn').addEventListener('click',async function(){
+  var saved=JSON.parse(localStorage.getItem('comunhaoVirada')||'null');
+  if(!saved||!confirm('Cancelar sua confirmação e liberar as vagas?')) return;
+  try{
+    var data=await apiPost({action:'cancel',token:saved.token});
+    if(!data.ok) throw new Error(data.error||'Não foi possível cancelar.');
+    localStorage.removeItem('comunhaoVirada');
+    state=data.state; picks={};
+    document.getElementById('confirmedBox').classList.remove('show');
+    document.getElementById('formBox').classList.remove('hidden');
+    document.getElementById('quotaBar').classList.remove('hidden');
+    renderAll();
+  }catch(e){showMsg('setupMsg',e.message,'err');}
+});
+
+// Dashboard
+async function loadDashboard(){
+  showMsg('dashMsg','','');
+  try{
+    var data=await apiPost({action:'dashboard',code:dashCode});
+    if(!data.ok) throw new Error(data.error||'Código incorreto.');
+    document.getElementById('dashLogin').classList.add('hidden');
+    document.getElementById('dashContent').classList.remove('hidden');
+    var t=data.totals;
+    document.getElementById('dashStats').innerHTML =
+      [['Cotas',fmt(t.quotas)+' / 40'],['Famílias',t.families],['Pessoas',t.people],
+       ['Adultos / crianças',t.adults+' / '+t.children]]
+      .map(function(s){return '<div class="stat"><b>'+esc(s[1])+'</b><span>'+esc(s[0])+'</span></div>';}).join('');
+    document.getElementById('dashFamilies').innerHTML = data.families.length
+      ? data.families.map(function(f){
+          return '<article class="family"><h3>'+esc(f.name)+'</h3><p>'+f.adults+' adulto(s), '+f.children+' criança(s) · '+fmt(f.quotas)+' cotas<br>'
+            +f.items.map(function(i){return esc(i.name)+' '+i.qty+' × '+esc(i.unit);}).join(' · ')+'</p></article>';
+        }).join('')
+      : '<p class="hint">Nenhuma família confirmou ainda.</p>';
+    document.getElementById('dashMissing').innerHTML = data.state.items
+      .filter(function(i){return i.remaining>0;})
+      .map(function(i){return '<article class="family"><h3>'+esc(i.name)+'</h3><p>Faltam '+i.remaining+' × '+esc(i.unit)+' ('+esc(i.category)+')</p></article>';}).join('')
+      || '<p class="hint">Lista completa. Nada faltando.</p>';
+  }catch(e){showMsg('dashMsg',e.message,'err');}
+}
+document.getElementById('dashBtn').addEventListener('click',function(){
+  dashCode=document.getElementById('dashCode').value.trim();
+  if(!apiReady){showMsg('dashMsg','Dashboard ainda não ligado ao sistema.','err');return;}
+  loadDashboard();
+});
+document.getElementById('dashRefresh').addEventListener('click',loadDashboard);
+
+if(location.hash==='#dashboard' || /[?&]dashboard=1/.test(location.search)){
+  document.getElementById('participant').classList.add('hidden');
+  document.getElementById('quotaBar').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+}else{
+  loadState().then(function(){
+    var saved=JSON.parse(localStorage.getItem('comunhaoVirada')||'null');
+    if(saved && saved.token) showConfirmed(saved);
+  });
+}
+</script>
+</body>
+</html>
