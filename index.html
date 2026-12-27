@@ -163,10 +163,14 @@ var FALLBACK_ITEMS = [
   ['molho','Acompanhamentos','Molho à campanha','pote grande',2,1], ['pao-de-alho','Acompanhamentos','Pão de alho','2 pacotes',4,1],
   ['queijo-coalho','Acompanhamentos','Queijo coalho','2 pacotes',2,1], ['carvao','Acompanhamentos','Carvão','saco',2,1],
   ['refrigerante','Bebidas','Refrigerante','2 garrafas de 2 L',5,1], ['suco','Bebidas','Suco','2 garrafas de 2 L',2,1],
-  ['agua','Bebidas','Água','2 packs',1,1]
+  ['agua','Bebidas','Água','2 packs',1,1],
+  ['banoffee','Sobremesas','Banoffee','1 unidade',1,1], ['torta-de-limao','Sobremesas','Torta de limão','1 unidade',1,1],
+  ['pudim','Sobremesas','Pudim','1 unidade',1,1], ['banana-com-sorvete','Sobremesas','Banana com sorvete','1 unidade',1,1],
+  ['pave','Sobremesas','Pavê','1 unidade',1,1], ['doce-variado','Sobremesas','Doce variado','1 unidade',5,1]
 ].map(function(a){return{id:a[0],category:a[1],name:a[2],unit:a[3],slots:a[4],quota:a[5],taken:0,remaining:a[4],names:[]};});
 
-var state = {items:FALLBACK_ITEMS,totalQuotas:40,assumedQuotas:0};
+var state = {items:FALLBACK_ITEMS,totalQuotas:45,assumedQuotas:0};
+var STANDARD_DESSERTS = ['banoffee','torta-de-limao','pudim','banana-com-sorvete','pave'];
 var people = {adults:1,children:0};
 var picks = {};
 var filter = 'Todos';
@@ -195,26 +199,33 @@ function renderFilters(){
     return '<button type="button" class="'+(filter===c?'on':'')+'" data-filter="'+esc(c)+'">'+esc(c)+'</button>';
   }).join('');
 }
+function dessertsFull(){
+  return STANDARD_DESSERTS.every(function(id){
+    var it=state.items.filter(function(i){return i.id===id;})[0];
+    return it && ((it.taken||0)+(picks[id]||0))>=it.slots;
+  });
+}
 function renderItems(){
   var html='', lastCat='';
   state.items.forEach(function(it){
     if(filter!=='Todos' && it.category!==filter) return;
     if(it.category!==lastCat){html+='<div class="cat">'+esc(it.category)+'</div>';lastCat=it.category;}
     var qty=picks[it.id]||0, full=it.remaining<=0;
-    var canAdd = !full && qty<it.remaining && pickedQuotas()+it.quota<=quotas()+0.001;
-    html+='<article class="item'+(full?' full':'')+'">'
+    var locked = it.id==='doce-variado' && !dessertsFull();
+    var canAdd = !locked && !full && qty<it.remaining && pickedQuotas()+it.quota<=quotas()+0.001;
+    html+='<article class="item'+((full||locked)?' full':'')+'">'
       +'<div class="item-top"><div><div class="item-name">'+esc(it.name)+'</div>'
       +'<div class="item-unit">'+esc(it.unit)+' · vale '+fmt(it.quota)+(it.quota===1?' cota':' cota')+'</div></div>'
-      +'<div class="slots">'+(full?'Completo':it.remaining+' vaga'+(it.remaining===1?'':'s')+' livre'+(it.remaining===1?'':'s'))+'</div></div>'
+      +'<div class="slots">'+(locked?'Libera após os doces padrões':full?'Completo':it.remaining+' vaga'+(it.remaining===1?'':'s')+' livre'+(it.remaining===1?'':'s'))+'</div></div>'
       +(it.names&&it.names.length?'<div class="names">'+it.names.map(function(n){return '<span>'+esc(n)+'</span>';}).join('')+'</div>':'')
-      +'<div class="pick"><small>'+(qty?'Você leva '+qty+' × '+esc(it.unit):'Toque em + para levar')+'</small>'
+      +'<div class="pick"><small>'+(locked?'Escolha somente se os doces padrões estiverem finalizados':qty?'Você leva '+qty+' × '+esc(it.unit):'Toque em + para levar')+'</small>'
       +'<div class="qty"><button type="button" data-pick="'+it.id+'" data-d="-1" '+(qty?'':'disabled')+'>−</button>'
       +'<output>'+qty+'</output>'
       +'<button type="button" data-pick="'+it.id+'" data-d="1" '+(canAdd?'':'disabled')+'>+</button></div></div></article>';
   });
   document.getElementById('items').innerHTML=html;
   document.getElementById('listHint').textContent =
-    fmt(state.assumedQuotas||0)+' de 40 cotas já assumidas. Quantidades calculadas para 50 pessoas.';
+    fmt(state.assumedQuotas||0)+' de '+fmt(state.totalQuotas||45)+' cotas já assumidas. Quantidades calculadas para 50 pessoas.';
 }
 function renderBar(){
   var q=quotas(), p=pickedQuotas(), left=Math.round((q-p)*100)/100;
@@ -272,6 +283,7 @@ document.addEventListener('click',function(ev){
     var id=b.dataset.pick;
     picks[id]=Math.max(0,(picks[id]||0)+Number(b.dataset.d));
     if(!picks[id]) delete picks[id];
+    if(picks['doce-variado'] && !dessertsFull()) delete picks['doce-variado'];
     renderAll();
   }
 });
@@ -318,7 +330,7 @@ async function loadDashboard(){
     document.getElementById('dashContent').classList.remove('hidden');
     var t=data.totals;
     document.getElementById('dashStats').innerHTML =
-      [['Cotas',fmt(t.quotas)+' / 40'],['Famílias',t.families],['Pessoas',t.people],
+      [['Cotas',fmt(t.quotas)+' / '+fmt(data.totalQuotas||45)],['Famílias',t.families],['Pessoas',t.people],
        ['Adultos / crianças',t.adults+' / '+t.children]]
       .map(function(s){return '<div class="stat"><b>'+esc(s[1])+'</b><span>'+esc(s[0])+'</span></div>';}).join('');
     document.getElementById('dashFamilies').innerHTML = data.families.length
@@ -328,7 +340,7 @@ async function loadDashboard(){
         }).join('')
       : '<p class="hint">Nenhuma família confirmou ainda.</p>';
     document.getElementById('dashMissing').innerHTML = data.state.items
-      .filter(function(i){return i.remaining>0;})
+      .filter(function(i){return i.remaining>0 && !i.locked;})
       .map(function(i){return '<article class="family"><h3>'+esc(i.name)+'</h3><p>Faltam '+i.remaining+' × '+esc(i.unit)+' ('+esc(i.category)+')</p></article>';}).join('')
       || '<p class="hint">Lista completa. Nada faltando.</p>';
   }catch(e){showMsg('dashMsg',e.message,'err');}

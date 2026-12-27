@@ -2,7 +2,7 @@
 
 Página da comunhão de final de ano da **Rede Vinicius e Larissa**: dia 01, após o culto da virada, na Rua Evaristo de Morais, 320 (casa do Julio e da Michelle).
 
-Cada família informa nome, adultos e crianças antes de escolher o que levar. Somente adultos assumem cotas (**1 adulto = 1 cota**); crianças são informadas só para sabermos quantas pessoas vêm e não contam para as cotas. A confirmação só fecha ao completar exatamente as cotas dos adultos da família. As quantidades são calculadas para 50 pessoas, fechando em **40 cotas**.
+Cada família informa nome, adultos e crianças antes de escolher o que levar. Somente adultos assumem cotas (**1 adulto = 1 cota**); crianças são informadas só para sabermos quantas pessoas vêm e não contam para as cotas. A confirmação só fecha ao completar exatamente as cotas dos adultos da família. As quantidades são calculadas para 50 pessoas, fechando em **45 cotas**.
 
 ## Arquitetura
 
@@ -41,7 +41,7 @@ Cada família informa nome, adultos e crianças antes de escolher o que levar. S
 3. O link dos participantes será `https://<usuario>.github.io/<repo>/`.
 4. O link do dashboard é o mesmo endereço com `#dashboard` no final. Compartilhe esse link e o código somente com quem administra (Julio e Vinicius).
 
-## Itens e cotas (total 40)
+## Itens e cotas (total 45)
 
 | Categoria | Item | Vaga | Vagas | Cota por vaga |
 |---|---|---|---:|---:|
@@ -58,3 +58,9 @@ Cada família informa nome, adultos e crianças antes de escolher o que levar. S
 | Bebidas | Refrigerante | 2 garrafas de 2 L | 5 | 1 |
 | Bebidas | Suco | 2 garrafas de 2 L | 2 | 1 |
 | Bebidas | Água | 2 packs | 1 | 1 |
+| Sobremesas | Banoffee | 1 unidade | 1 | 1 |
+| Sobremesas | Torta de limão | 1 unidade | 1 | 1 |
+| Sobremesas | Pudim | 1 unidade | 1 | 1 |
+| Sobremesas | Banana com sorvete | 1 unidade | 1 | 1 |
+| Sobremesas | Pavê | 1 unidade | 1 | 1 |
+| Sobremesas | Doce variado (extra, fora das 45; só libera quando os doces padrões fecharem) | 1 unidade | 5 | 1 |
