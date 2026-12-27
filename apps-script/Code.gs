@@ -124,9 +124,10 @@ globalThis.ComunhaoApp = (function () {
       if (!item || !Number.isInteger(qty) || qty < 0 || qty > item.slots) return fail_('Item ou quantidade inválida.');
       if (qty > 0) { clean[item.id] = qty; sum += qty * item.quota; }
     }
-    if (Math.abs(sum - quotas) > 0.001) {
-      return fail_('As escolhas somam ' + fmt_(sum) + ' cotas, mas sua família tem ' + fmt_(quotas) + ' cotas.');
+    if (sum < quotas) {
+      return fail_('Sua família tem ' + fmt_(quotas) + ' adulto(s), então precisa levar pelo menos ' + fmt_(quotas) + ' cota(s). Você escolheu ' + fmt_(sum) + '.');
     }
+    quotas = sum; // pode levar mais cotas do que o número de adultos
     var lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
@@ -159,6 +160,59 @@ globalThis.ComunhaoApp = (function () {
     }
   }
   function fmt_(n) { return String(round2_(n)).replace('.', ','); }
+
+  function add_(payload) {
+    var token = String(payload.token || '');
+    var picks = payload.picks || {};
+    if (!token) return fail_('Confirmação não encontrada neste aparelho.');
+    var sum = 0, clean = {};
+    var ids = Object.keys(picks);
+    for (var i = 0; i < ids.length; i++) {
+      var item = itemById_(ids[i]);
+      var qty = Number(picks[ids[i]]);
+      if (!item || !Number.isInteger(qty) || qty < 0 || qty > item.slots) return fail_('Item ou quantidade inválida.');
+      if (qty > 0) { clean[item.id] = qty; sum += qty * item.quota; }
+    }
+    if (sum < 1) return fail_('Escolha pelo menos mais 1 cota.');
+    var lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      var hash = sha256_(token);
+      var signups = readSignups_();
+      var found = null;
+      for (var a = 0; a < signups.length; a++) {
+        if (signups[a].tokenHash === hash && !signups[a].cancelledAt) found = signups[a];
+      }
+      if (!found) return fail_('Confirmação não encontrada ou já cancelada.');
+      var state = buildState_();
+      for (var j = 0; j < state.items.length; j++) {
+        var it = state.items[j];
+        if ((clean[it.id] || 0) > it.remaining) {
+          return fail_('As vagas de ' + it.name + ' acabaram de completar. Atualize a lista e escolha outro item.');
+        }
+      }
+      if (clean['doce-variado']) {
+        var dessertsDone = STANDARD_DESSERTS.every(function (id) {
+          var std = null;
+          for (var k = 0; k < state.items.length; k++) if (state.items[k].id === id) std = state.items[k];
+          return std && (std.taken + (clean[id] || 0)) >= std.slots;
+        });
+        if (!dessertsDone) {
+          return fail_('Doce variado só libera quando os doces padrões (Banoffee, Torta de limão, Pudim, Banana com sorvete e Pavê) estiverem completos.');
+        }
+      }
+      var merged = {};
+      Object.keys(found.picks).forEach(function (id) { merged[id] = found.picks[id]; });
+      Object.keys(clean).forEach(function (id) { merged[id] = (merged[id] || 0) + clean[id]; });
+      var newQuotas = found.quotas + sum;
+      var sh = sheet_();
+      sh.getRange(found.row, 6).setValue(newQuotas);
+      sh.getRange(found.row, 7).setValue(JSON.stringify(merged));
+      return { ok: true, name: found.name, adults: found.adults, children: found.children, quotas: newQuotas, picks: merged, state: buildState_() };
+    } finally {
+      lock.releaseLock();
+    }
+  }
 
   function cancel_(payload) {
     var token = String(payload.token || '');
@@ -214,6 +268,7 @@ globalThis.ComunhaoApp = (function () {
     try {
       var payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');
       if (payload.action === 'confirm') return json_(confirm_(payload));
+      if (payload.action === 'add') return json_(add_(payload));
       if (payload.action === 'cancel') return json_(cancel_(payload));
       if (payload.action === 'dashboard') return json_(dashboard_(payload));
       if (payload.action === 'state') return json_(buildState_());
