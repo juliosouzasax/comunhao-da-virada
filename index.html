@@ -98,13 +98,14 @@ footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Geo
       <h2 style="margin-top:0">Obrigado!</h2>
       <p class="hint">Sua contribuição está confirmada. Tire um print para lembrar.</p>
       <div id="confirmedText"></div>
+      <button class="cta" id="addMoreBtn" type="button" style="width:100%;margin-top:12px">Quero levar mais uma cota</button>
       <button class="ghost" id="cancelBtn" type="button">Cancelar minha confirmação</button>
     </section>
 
     <section id="formBox">
-      <h2>Quem vai?</h2>
-      <p class="hint">Informe sua família antes de escolher. Somente adultos assumem cotas: <b>1 adulto = 1 cota</b>. Crianças não contam para as cotas, só para sabermos quantas pessoas vêm. Você confirma ao completar exatamente as suas cotas.</p>
-      <div class="panel">
+      <h2 id="whoTitle">Quem vai?</h2>
+      <p class="hint">Informe sua família antes de escolher. Somente adultos assumem cotas: <b>1 adulto = pelo menos 1 cota</b>. Crianças não contam para as cotas, só para sabermos quantas pessoas vêm. Se quiser, pode levar mais cotas do que o número de adultos.</p>
+      <div class="panel" id="familyPanel">
         <label for="name">Seu nome</label>
         <input id="name" type="text" autocomplete="name" placeholder="Ex.: Julio e Michelle">
         <div class="people">
@@ -117,10 +118,11 @@ footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Geo
             <div class="stepper"><button type="button" data-people="children" data-d="-1">−</button><output id="childrenOut">0</output><button type="button" data-people="children" data-d="1">+</button></div>
           </div>
         </div>
-        <p class="quota-line">Sua família tem <b id="quotaText">1 cota</b>.</p>
+        <p class="quota-line">Sua família leva pelo menos <b id="quotaText">1 cota</b>.</p>
       </div>
 
-      <h2>O que você vai levar?</h2>
+      <h2 id="whatTitle">O que você vai levar?</h2>
+      <button class="ghost hidden" id="cancelAddBtn" type="button" style="margin:0 0 12px">Voltar sem adicionar</button>
       <p class="hint" id="listHint">Carregando a lista…</p>
       <div class="filters" id="filters"></div>
       <div id="items"></div>
@@ -183,6 +185,7 @@ var picks = {};
 var filter = 'Todos';
 var apiReady = API_URL.indexOf('http') === 0;
 var dashCode = '';
+var addingExtra = false;
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmt(n){return String(Math.round(n*100)/100).replace('.',',');}
@@ -219,7 +222,7 @@ function renderItems(){
     if(it.category!==lastCat){html+='<div class="cat">'+esc(it.category)+'</div>';lastCat=it.category;}
     var qty=picks[it.id]||0, full=it.remaining<=0;
     var locked = it.id==='doce-variado' && !dessertsFull();
-    var canAdd = !locked && !full && qty<it.remaining && pickedQuotas()+it.quota<=quotas()+0.001;
+    var canAdd = !locked && !full && qty<it.remaining;
     html+='<article class="item'+((full||locked)?' full':'')+'">'
       +'<div class="item-top"><div><div class="item-name">'+esc(it.name)+'</div>'
       +'<div class="item-unit">'+esc(it.unit)+' · vale '+fmt(it.quota)+(it.quota===1?' cota':' cota')+'</div></div>'
@@ -235,15 +238,17 @@ function renderItems(){
     fmt(state.assumedQuotas||0)+' de '+fmt(state.totalQuotas||45)+' cotas já assumidas. Quantidades calculadas para 50 pessoas.';
 }
 function renderBar(){
-  var q=quotas(), p=pickedQuotas(), left=Math.round((q-p)*100)/100;
+  var q=addingExtra?1:quotas(), p=pickedQuotas(), left=Math.round((q-p)*100)/100;
   document.getElementById('adultsOut').textContent=people.adults;
   document.getElementById('childrenOut').textContent=people.children;
-  document.getElementById('quotaText').textContent=fmt(q)+(q===1?' cota':' cotas');
+  document.getElementById('quotaText').textContent=fmt(quotas())+(quotas()===1?' cota':' cotas');
   document.getElementById('progressFill').style.width=(q?Math.min(100,p/q*100):0)+'%';
   document.getElementById('barText').innerHTML = left>0
     ? '<b>'+fmt(p)+'</b> de '+fmt(q)+' cotas · faltam '+fmt(left)
-    : '<b>Cotas completas</b> · '+fmt(p)+' de '+fmt(q);
-  document.getElementById('confirmBtn').disabled = !(apiReady && left===0 && document.getElementById('name').value.trim().length>=2);
+    : (p>q ? '<b>'+fmt(p)+' cotas</b> · '+fmt(p-q)+' a mais, obrigado!'
+           : '<b>Cota completa</b> · pode levar mais se quiser');
+  document.getElementById('confirmBtn').textContent = addingExtra?'Confirmar cota extra':'Confirmar';
+  document.getElementById('confirmBtn').disabled = !(apiReady && left<=0 && (addingExtra || document.getElementById('name').value.trim().length>=2));
 }
 function renderAll(){renderFilters();renderItems();renderBar();}
 
@@ -263,6 +268,10 @@ async function loadState(){
 }
 
 function showConfirmed(saved){
+  document.getElementById('whoTitle').classList.remove('hidden');
+  document.getElementById('familyPanel').classList.remove('hidden');
+  document.getElementById('whatTitle').textContent='O que você vai levar?';
+  document.getElementById('cancelAddBtn').classList.add('hidden');
   document.getElementById('formBox').classList.add('hidden');
   document.getElementById('quotaBar').classList.add('hidden');
   var box=document.getElementById('confirmedBox'); box.classList.add('show');
@@ -281,8 +290,6 @@ document.addEventListener('click',function(ev){
   if(p){
     var k=p.dataset.people;
     people[k]=Math.max(k==='adults'?1:0,Math.min(20,people[k]+Number(p.dataset.d)));
-    // Se as cotas diminuírem abaixo do já escolhido, limpa as escolhas.
-    if(pickedQuotas()>quotas()) picks={};
     renderAll();return;
   }
   var b=ev.target.closest('[data-pick]');
@@ -300,17 +307,44 @@ document.getElementById('confirmBtn').addEventListener('click',async function(){
   var btn=this; btn.disabled=true; btn.textContent='Confirmando…';
   showMsg('setupMsg','','');
   try{
-    var data=await apiPost({action:'confirm',name:document.getElementById('name').value,
-      adults:people.adults,children:people.children,picks:picks});
-    if(!data.ok) throw new Error(data.error||'Não foi possível confirmar.');
+    var data;
+    if(addingExtra){
+      var prev=JSON.parse(localStorage.getItem('comunhaoVirada')||'null');
+      data=await apiPost({action:'add',token:prev&&prev.token,picks:picks});
+      if(!data.ok) throw new Error(data.error||'Não foi possível adicionar.');
+      data.token=prev.token;
+    }else{
+      data=await apiPost({action:'confirm',name:document.getElementById('name').value,
+        adults:people.adults,children:people.children,picks:picks});
+      if(!data.ok) throw new Error(data.error||'Não foi possível confirmar.');
+    }
     state=data.state;
     var saved={token:data.token,name:data.name,adults:data.adults,children:data.children,quotas:data.quotas,picks:data.picks};
+    addingExtra=false; picks={};
     localStorage.setItem('comunhaoVirada',JSON.stringify(saved));
     showConfirmed(saved);
   }catch(e){
     showMsg('setupMsg',e.message,'err');
     btn.textContent='Confirmar'; loadState();
   }
+});
+document.getElementById('addMoreBtn').addEventListener('click',async function(){
+  await loadState();
+  addingExtra=true; picks={};
+  document.getElementById('confirmedBox').classList.remove('show');
+  document.getElementById('formBox').classList.remove('hidden');
+  document.getElementById('quotaBar').classList.remove('hidden');
+  document.getElementById('whoTitle').classList.add('hidden');
+  document.getElementById('familyPanel').classList.add('hidden');
+  document.getElementById('whatTitle').textContent='Levar mais uma cota';
+  document.getElementById('cancelAddBtn').classList.remove('hidden');
+  renderAll();
+  document.getElementById('whatTitle').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('cancelAddBtn').addEventListener('click',function(){
+  addingExtra=false; picks={};
+  var saved=JSON.parse(localStorage.getItem('comunhaoVirada')||'null');
+  if(saved) showConfirmed(saved);
 });
 document.getElementById('cancelBtn').addEventListener('click',async function(){
   var saved=JSON.parse(localStorage.getItem('comunhaoVirada')||'null');
