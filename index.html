@@ -8,32 +8,39 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#120d09;--card:#1d150e;--card2:#251a10;--gold:#c9a45c;--gold2:#e6c987;--cream:#f3e9d2;--muted:#b8a888;--line:#4a3823;--ok:#8fce7a;--bad:#e08a7a}
+:root{--bg:#0a0705;--card:#100c08;--card2:#1a130c;--gold:#c9a45c;--gold2:#e8cd8f;--cream:#f7efdc;--muted:#c3b294;--line:#6b532e;--ok:#8fce7a;--bad:#e08a7a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(120% 60% at 50% 0,#2b1d10 0,var(--bg) 55%);color:var(--cream);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:680px;margin:0 auto;padding:20px 16px 120px}
-.hero{text-align:center;padding:28px 8px 8px}
-.eyebrow{letter-spacing:.35em;font-size:11px;color:var(--gold);text-transform:uppercase}
-h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(42px,11vw,64px);line-height:1.02;margin:12px 0 6px;color:var(--cream);font-weight:600}
-.sub{color:var(--gold2);font-family:"Cormorant Garamond",Georgia,serif;font-size:22px}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 120px}
+.hero{text-align:center;margin:0 -16px;padding:34px 22px 30px;background:linear-gradient(180deg,rgba(10,7,5,.88) 0,rgba(10,7,5,.55) 42%,rgba(10,7,5,.28) 68%,var(--bg) 100%),url('hero.jpg') center 62%/cover no-repeat;border-bottom:1px solid var(--line)}
+.hero .rule{display:flex;align-items:center;gap:14px;justify-content:center}
+.hero .rule:before,.hero .rule:after{content:'';height:1px;width:52px;background:var(--gold)}
+.year{font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold2);font-size:26px;letter-spacing:.28em;margin:6px 0 2px}
+.phrase{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:23px;color:var(--cream);margin:8px 0 20px;text-shadow:0 2px 14px #000}
+.meta-lines{text-align:left;display:inline-block;font-size:16px;line-height:1.5;text-shadow:0 2px 12px #000}
+.meta-lines div{display:flex;gap:12px;align-items:flex-start;margin:7px 0}
+.meta-lines svg{flex:0 0 auto;margin-top:2px}
+.meta-lines small{display:block;color:var(--muted);font-size:14px}
+.eyebrow{letter-spacing:.34em;font-size:12px;color:var(--cream);text-transform:uppercase;font-weight:600}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(52px,14vw,76px);line-height:.98;margin:16px 0 4px;color:var(--cream);font-weight:600;text-shadow:0 3px 22px rgba(0,0,0,.85)}
 .meta{margin:16px auto 0;max-width:460px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(37,26,16,.65);line-height:1.55;font-size:15px}
 .meta b{color:var(--gold2)}
-h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:30px 0 4px;color:var(--gold2)}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;margin:28px 0 6px;color:var(--cream);font-weight:600}
 .hint{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
-input[type=text],input[type=password]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#140e08;color:var(--cream);font-size:16px;outline:none}
+.panel{background:linear-gradient(180deg,#14100b,#0d0a07);border:1px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+label{display:block;font-size:15px;color:var(--cream);margin:0 0 8px;font-weight:600}.people label{text-align:center}
+input[type=text],input[type=password]{width:100%;padding:16px;border-radius:12px;border:1px solid var(--line);background:#171310;color:var(--cream);font-size:16px;outline:none}
 input:focus{border-color:var(--gold)}
 .people{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.stepper{display:flex;align-items:center;justify-content:space-between;background:#140e08;border:1px solid var(--line);border-radius:12px;padding:6px}
-.stepper button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--gold2);font-size:22px;cursor:pointer}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:#171310;border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.stepper button{width:44px;height:44px;border:0;background:transparent;color:var(--gold2);font-size:26px;cursor:pointer}
 .stepper output{font-size:20px;font-weight:700;min-width:32px;text-align:center}
-.quota-line{margin-top:14px;font-size:15px}.quota-line b{color:var(--gold2)}
+.quota-line{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:23px}.quota-line b{color:var(--gold2)}
 .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
 .filters button{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
 .filters button.on{background:var(--gold);color:#1d150e;border-color:var(--gold);font-weight:700}
 .cat{font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold);font-size:24px;margin:22px 0 10px;letter-spacing:.04em}
-.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.item{background:linear-gradient(180deg,#14100b,#0d0a07);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
 .item.full{opacity:.55}
 .item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .item-name{font-weight:700;font-size:17px}
@@ -53,7 +60,7 @@ input:focus{border-color:var(--gold)}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .25s}
 .bar-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bar-row p{margin:0;font-size:14px;color:var(--muted)} .bar-row b{color:var(--cream)}
-.cta{border:0;background:var(--gold);color:#1d150e;font-weight:800;font-size:16px;border-radius:14px;padding:14px 20px;cursor:pointer;white-space:nowrap}
+.cta{border:0;background:linear-gradient(180deg,#ecd096,#c9a45c 55%,#b18c45);color:#1d150e;font-weight:800;font-size:17px;border-radius:14px;padding:16px 24px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 22px rgba(201,164,92,.25)}
 .cta:disabled{opacity:.35;cursor:not-allowed}
 .msg{display:none;border-radius:14px;padding:14px 16px;margin:16px 0;line-height:1.5;font-size:15px}
 .msg.err{display:block;background:#3a1d16;border:1px solid #7a3b2c;color:#f2c4b8}
@@ -67,20 +74,20 @@ input:focus{border-color:var(--gold)}
 .family{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .family h3{margin:0 0 4px;font-size:17px}.family p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
 .hidden{display:none!important}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px;line-height:1.6}
+footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;margin-top:38px;line-height:1.6}footer .rule{display:flex;align-items:center;gap:16px;justify-content:center}footer .rule:before,footer .rule:after{content:'';height:1px;flex:1;background:var(--line)}
 @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Rede Vinicius e Larissa</div>
+    <div class="rule eyebrow">Rede Vinicius e Larissa</div>
     <h1>Comunhão<br>da Virada</h1>
-    <div class="sub">Comunhão de final de ano</div>
-    <div class="meta">
-      <b>Dia 01, após o culto da virada</b><br>
-      Rua Evaristo de Morais, 320<br>
-      Casa do Julio e da Michelle
+    <div class="rule year">2026 / 2027</div>
+    <p class="phrase">Uma nova estação, juntos em Cristo.</p>
+    <div class="meta-lines">
+      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8cd8f" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>01 de janeiro</b> · após o culto da virada</span></div>
+      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8cd8f" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Casa do Julio e da Michelle<small>Rua Evaristo de Morais, 320</small></span></div>
     </div>
   </header>
 
@@ -139,7 +146,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px;line-
     </section>
   </main>
 
-  <footer>Rede Vinicius e Larissa · Comunhão da Virada<br>“Recebei-vos uns aos outros.” Romanos 15:7</footer>
+  <footer><div class="rule"><span>Romanos 15:7</span></div></footer>
 </div>
 
 <div class="bar" id="quotaBar">
