@@ -4,29 +4,30 @@
 globalThis.ComunhaoApp = (function () {
   var DATA_SHEET_ID = '18LhjT2hJiX0pOlLHqD0nARwB6nRdR8HWVfJsarwLFaE';
   var DASHBOARD_CODE_HASH = 'bdf27a52240a7072681bcdd3eba148b9279f5e48002684389594162f327344a0';
-  var TOTAL_QUOTAS = 45;
+  var TOTAL_QUOTAS = 72;
   var STANDARD_DESSERTS = ['banoffee', 'torta-de-limao', 'pudim', 'banana-com-sorvete', 'pave'];
   var ITEMS = [
-    { id: 'carne', category: 'Carnes', name: 'Carne', unit: '1 kg', slots: 10, quota: 1 },
-    { id: 'linguica', category: 'Carnes', name: 'Linguiça', unit: '1 kg', slots: 4, quota: 1 },
-    { id: 'coracao', category: 'Carnes', name: 'Coração temperado', unit: '1 kg', slots: 2, quota: 1 },
-    { id: 'asa', category: 'Carnes', name: 'Asa temperada', unit: '1 kg', slots: 2, quota: 1 },
-    { id: 'arroz', category: 'Acompanhamentos', name: 'Arroz', unit: '2 kg', slots: 2, quota: 1 },
-    { id: 'farofa', category: 'Acompanhamentos', name: 'Farofa', unit: '1 kg', slots: 2, quota: 1 },
-    { id: 'molho', category: 'Acompanhamentos', name: 'Molho à campanha', unit: 'pote grande', slots: 2, quota: 1 },
-    { id: 'pao-de-alho', category: 'Acompanhamentos', name: 'Pão de alho', unit: '2 pacotes', slots: 4, quota: 1 },
-    { id: 'queijo-coalho', category: 'Acompanhamentos', name: 'Queijo coalho', unit: '2 pacotes', slots: 2, quota: 1 },
-    { id: 'carvao', category: 'Acompanhamentos', name: 'Carvão', unit: 'saco', slots: 2, quota: 1 },
-    { id: 'refrigerante', category: 'Bebidas', name: 'Refrigerante', unit: '2 garrafas de 2 L', slots: 5, quota: 1 },
-    { id: 'suco', category: 'Bebidas', name: 'Suco', unit: '2 garrafas de 2 L', slots: 2, quota: 1 },
-    { id: 'agua', category: 'Bebidas', name: 'Água', unit: '2 packs', slots: 1, quota: 1 },
-    { id: 'banoffee', category: 'Sobremesas', name: 'Banoffee', unit: '1 unidade', slots: 1, quota: 1 },
-    { id: 'torta-de-limao', category: 'Sobremesas', name: 'Torta de limão', unit: '1 unidade', slots: 1, quota: 1 },
-    { id: 'pudim', category: 'Sobremesas', name: 'Pudim', unit: '1 unidade', slots: 1, quota: 1 },
-    { id: 'banana-com-sorvete', category: 'Sobremesas', name: 'Banana com sorvete', unit: '1 unidade', slots: 1, quota: 1 },
-    { id: 'pave', category: 'Sobremesas', name: 'Pavê', unit: '1 unidade', slots: 1, quota: 1 },
-    // Vagas extras, fora das 45 cotas: só libera quando os doces padrões fecharem.
-    { id: 'doce-variado', category: 'Sobremesas', name: 'Doce variado', unit: '1 unidade', slots: 5, quota: 1 }
+    { id: 'carne', category: 'Carnes', name: 'Carne', unit: '1 kg', slots: 15, quota: 1 },
+    { id: 'linguica', category: 'Carnes', name: 'Linguiça', unit: '1 kg', slots: 6, quota: 1 },
+    { id: 'coracao', category: 'Carnes', name: 'Coração temperado', unit: '1 kg', slots: 3, quota: 1 },
+    { id: 'asa', category: 'Carnes', name: 'Asa temperada', unit: '1 kg', slots: 3, quota: 1 },
+    { id: 'arroz', category: 'Acompanhamentos', name: 'Arroz', unit: '2 kg', slots: 3, quota: 1 },
+    { id: 'farofa', category: 'Acompanhamentos', name: 'Farofa', unit: '1 kg', slots: 3, quota: 1 },
+    { id: 'molho', category: 'Acompanhamentos', name: 'Molho à campanha', unit: 'pote grande', slots: 3, quota: 1 },
+    { id: 'pao-de-alho', category: 'Acompanhamentos', name: 'Pão de alho', unit: '2 pacotes', slots: 6, quota: 1 },
+    { id: 'queijo-coalho', category: 'Acompanhamentos', name: 'Queijo coalho', unit: '2 pacotes', slots: 3, quota: 1 },
+    { id: 'carvao', category: 'Acompanhamentos', name: 'Carvão', unit: 'saco', slots: 3, quota: 1 },
+    { id: 'refrigerante', category: 'Bebidas', name: 'Refrigerante', unit: '2 garrafas de 2 L', slots: 8, quota: 1 },
+    { id: 'suco', category: 'Bebidas', name: 'Suco', unit: '2 garrafas de 2 L', slots: 3, quota: 1 },
+    { id: 'agua', category: 'Bebidas', name: 'Água', unit: '2 packs', slots: 2, quota: 1 },
+    { id: 'gelo', category: 'Bebidas', name: 'Gelo', unit: '2 sacos', slots: 1, quota: 1 },
+    { id: 'banoffee', category: 'Sobremesas', name: 'Banoffee', unit: '1 unidade', slots: 2, quota: 1 },
+    { id: 'torta-de-limao', category: 'Sobremesas', name: 'Torta de limão', unit: '1 unidade', slots: 2, quota: 1 },
+    { id: 'pudim', category: 'Sobremesas', name: 'Pudim', unit: '1 unidade', slots: 2, quota: 1 },
+    { id: 'banana-com-sorvete', category: 'Sobremesas', name: 'Banana com sorvete', unit: '1 unidade', slots: 2, quota: 1 },
+    { id: 'pave', category: 'Sobremesas', name: 'Pavê', unit: '1 unidade', slots: 2, quota: 1 },
+    // Vagas extras, fora das 72 cotas: só libera quando os doces padrões fecharem.
+    { id: 'doce-variado', category: 'Sobremesas', name: 'Doce variado', unit: '1 unidade', slots: 8, quota: 1 }
   ];
 
   function itemById_(id) {
