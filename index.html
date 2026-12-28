@@ -198,19 +198,19 @@ footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Geo
 var API_URL = 'https://script.google.com/macros/s/AKfycbznBlhDgpkn5NRiDc8PVM11x-BdK6pqst3JFR5D8gs0pXvS4hBZvu3vcrDdWZjBAtjXJA/exec';
 
 var FALLBACK_ITEMS = [
-  ['carne','Carnes','Carne','1 kg',10,1], ['linguica','Carnes','Linguiça','1 kg',4,1],
-  ['coracao','Carnes','Coração temperado','1 kg',2,1], ['asa','Carnes','Asa temperada','1 kg',2,1],
-  ['arroz','Acompanhamentos','Arroz','2 kg',2,1], ['farofa','Acompanhamentos','Farofa','1 kg',2,1],
-  ['molho','Acompanhamentos','Molho à campanha','pote grande',2,1], ['pao-de-alho','Acompanhamentos','Pão de alho','2 pacotes',4,1],
-  ['queijo-coalho','Acompanhamentos','Queijo coalho','2 pacotes',2,1], ['carvao','Acompanhamentos','Carvão','saco',2,1],
-  ['refrigerante','Bebidas','Refrigerante','2 garrafas de 2 L',5,1], ['suco','Bebidas','Suco','2 garrafas de 2 L',2,1],
-  ['agua','Bebidas','Água','2 packs',1,1],
-  ['banoffee','Sobremesas','Banoffee','1 unidade',1,1], ['torta-de-limao','Sobremesas','Torta de limão','1 unidade',1,1],
-  ['pudim','Sobremesas','Pudim','1 unidade',1,1], ['banana-com-sorvete','Sobremesas','Banana com sorvete','1 unidade',1,1],
-  ['pave','Sobremesas','Pavê','1 unidade',1,1], ['doce-variado','Sobremesas','Doce variado','1 unidade',5,1]
+  ['carne','Carnes','Carne','1 kg',15,1], ['linguica','Carnes','Linguiça','1 kg',6,1],
+  ['coracao','Carnes','Coração temperado','1 kg',3,1], ['asa','Carnes','Asa temperada','1 kg',3,1],
+  ['arroz','Acompanhamentos','Arroz','2 kg',3,1], ['farofa','Acompanhamentos','Farofa','1 kg',3,1],
+  ['molho','Acompanhamentos','Molho à campanha','pote grande',3,1], ['pao-de-alho','Acompanhamentos','Pão de alho','2 pacotes',6,1],
+  ['queijo-coalho','Acompanhamentos','Queijo coalho','2 pacotes',3,1], ['carvao','Acompanhamentos','Carvão','saco',3,1],
+  ['refrigerante','Bebidas','Refrigerante','2 garrafas de 2 L',8,1], ['suco','Bebidas','Suco','2 garrafas de 2 L',3,1],
+  ['agua','Bebidas','Água','2 packs',2,1], ['gelo','Bebidas','Gelo','2 sacos',1,1],
+  ['banoffee','Sobremesas','Banoffee','1 unidade',2,1], ['torta-de-limao','Sobremesas','Torta de limão','1 unidade',2,1],
+  ['pudim','Sobremesas','Pudim','1 unidade',2,1], ['banana-com-sorvete','Sobremesas','Banana com sorvete','1 unidade',2,1],
+  ['pave','Sobremesas','Pavê','1 unidade',2,1], ['doce-variado','Sobremesas','Doce variado','1 unidade',8,1]
 ].map(function(a){return{id:a[0],category:a[1],name:a[2],unit:a[3],slots:a[4],quota:a[5],taken:0,remaining:a[4],names:[]};});
 
-var state = {items:FALLBACK_ITEMS,totalQuotas:45,assumedQuotas:0};
+var state = {items:FALLBACK_ITEMS,totalQuotas:72,assumedQuotas:0};
 var STANDARD_DESSERTS = ['banoffee','torta-de-limao','pudim','banana-com-sorvete','pave'];
 var people = {adults:1,children:0};
 var picks = {};
@@ -269,7 +269,7 @@ function renderItems(){
   });
   document.getElementById('items').innerHTML=html;
   document.getElementById('listHint').textContent =
-    fmt(state.assumedQuotas||0)+' de '+fmt(state.totalQuotas||45)+' cotas já assumidas. Quantidades calculadas para 50 pessoas.';
+    fmt(state.assumedQuotas||0)+' de '+fmt(state.totalQuotas||72)+' cotas já assumidas. Quantidades calculadas para 75 pessoas.';
 }
 function renderBar(){
   var q=addingExtra?1:quotas(), p=pickedQuotas(), left=Math.round((q-p)*100)/100;
@@ -442,7 +442,7 @@ async function loadDashboard(){
     document.getElementById('dashContent').classList.remove('hidden');
     var t=data.totals;
     document.getElementById('dashStats').innerHTML =
-      [['Cotas',fmt(t.quotas)+' / '+fmt(data.totalQuotas||45)],['Famílias',t.families],['Pessoas',t.people],
+      [['Cotas',fmt(t.quotas)+' / '+fmt(data.totalQuotas||72)],['Famílias',t.families],['Pessoas',t.people],
        ['Adultos / crianças',t.adults+' / '+t.children]]
       .map(function(s){return '<div class="stat"><b>'+esc(s[1])+'</b><span>'+esc(s[0])+'</span></div>';}).join('');
     document.getElementById('dashFamilies').innerHTML = data.families.length
