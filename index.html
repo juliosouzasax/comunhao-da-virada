@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0705;--card:#100c08;--card2:#1a130c;--gold:#c9a45c;--gold2:#e8cd8f;--cream:#f7efdc;--muted:#c3b294;--line:#6b532e;--ok:#8fce7a;--bad:#e08a7a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:680px;margin:0 auto;padding:0 16px 120px}
 .hero{text-align:center;margin:0 -16px;padding:34px 22px 30px;background:linear-gradient(180deg,rgba(10,7,5,.88) 0,rgba(10,7,5,.55) 42%,rgba(10,7,5,.28) 68%,var(--bg) 100%),url('hero.jpg') center 62%/cover no-repeat;border-bottom:1px solid var(--line)}
@@ -39,7 +39,7 @@ input:focus{border-color:var(--gold)}
 .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
 .filters button{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
 .filters button.on{background:var(--gold);color:#1d150e;border-color:var(--gold);font-weight:700}
-.cat{font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold);font-size:24px;margin:22px 0 10px;letter-spacing:.04em}
+.cat{display:none;font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold);font-size:24px;margin:22px 0 10px;letter-spacing:.04em}
 .item{background:linear-gradient(180deg,#14100b,#0d0a07);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
 .item.full{opacity:.55}
 .item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -74,54 +74,12 @@ input:focus{border-color:var(--gold)}
 .family{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .family h3{margin:0 0 4px;font-size:17px}.family p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
 .hidden{display:none!important}
+.step-ind{color:var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin:26px 0 0}
+.review ul{margin:10px 0;padding-left:20px;line-height:1.8}
+.backbtn{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:14px;padding:15px 18px;font-size:16px;cursor:pointer;white-space:nowrap}
+.bar-actions{display:flex;gap:10px}
 footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;margin-top:38px;line-height:1.6}footer .rule{display:flex;align-items:center;gap:16px;justify-content:center}footer .rule:before,footer .rule:after{content:'';height:1px;flex:1;background:var(--line)}
 @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
-
-/* Mobile: deixe o cadastro aparecer logo na primeira tela. */
-.family-hint{margin:10px 0 0;text-align:center}
-#name{scroll-margin:20px}
-.people>div{min-width:0}
-@media(max-width:639px){
-  .wrap{padding:0 max(12px,env(safe-area-inset-left)) calc(104px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right))}
-  .hero{margin-left:calc(-1 * max(12px,env(safe-area-inset-left)));margin-right:calc(-1 * max(12px,env(safe-area-inset-right)));padding:calc(15px + env(safe-area-inset-top)) 16px 14px;background-position:center 55%}
-  .hero .rule{gap:9px}
-  .hero .rule:before,.hero .rule:after{width:22px;flex:0 1 22px}
-  .eyebrow{font-size:10px;letter-spacing:.18em}
-  h1{font-size:clamp(37px,11vw,49px);line-height:.92;margin:8px 0 3px}
-  .year{font-size:21px;letter-spacing:.17em;margin:4px 0 0}
-  .phrase{font-size:19px;margin:5px 0 8px}
-  .meta-lines{font-size:13px;line-height:1.4}
-  .meta-lines div{gap:7px;margin:4px 0}
-  .meta-lines svg{width:17px;height:17px;margin-top:1px}
-  .meta-lines small{font-size:12px}
-  h2{font-size:30px;line-height:1.1;margin:18px 0 10px}
-  .panel{padding:14px 12px;border-radius:15px}
-  label{font-size:14px;margin-bottom:6px}
-  input[type=text],input[type=password]{min-height:48px;padding:12px;font-size:16px}
-  .people{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-  .stepper{padding:4px 3px;gap:0}
-  .stepper button{flex:0 0 44px}
-  .stepper output{min-width:24px;font-size:18px}
-  .quota-line{margin-top:12px;padding-top:10px;font-size:20px}
-  .family-hint{font-size:12px;line-height:1.45;margin-top:6px}
-  .bar{z-index:5;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-  .bar.waiting-for-pick,.bar.editing-name{display:none}
-  .bar .progress{height:5px;margin-bottom:7px}
-  .bar-row{gap:8px}
-  .bar-row p{min-width:0;font-size:12px;line-height:1.4}
-  .bar .cta{font-size:15px;padding:12px 15px;min-height:44px;white-space:normal}
-  .item-top>div:first-child{min-width:0}
-  .slots{white-space:normal;text-align:right;max-width:44%}
-  .pick{gap:8px}
-  .qty{flex-shrink:0;gap:6px}
-  .qty button{width:44px;height:44px}
-  .filters button{min-height:44px}
-}
-@media(max-width:359px){
-  .hero{padding-left:12px;padding-right:12px}
-  .phrase{font-size:17px}
-  .meta-lines{font-size:12px}
-}
 </style>
 </head>
 <body>
@@ -149,7 +107,9 @@ footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Geo
     </section>
 
     <section id="formBox">
+      <p class="step-ind" id="stepInd">Etapa 1 de 6</p>
       <h2 id="whoTitle">Quem vai?</h2>
+      <p class="hint" id="whoHint">Informe sua família antes de escolher. Somente adultos assumem cotas: <b>1 adulto = pelo menos 1 cota</b>. Crianças não contam para as cotas, só para sabermos quantas pessoas vêm. Se quiser, pode levar mais cotas do que o número de adultos.</p>
       <div class="panel" id="familyPanel">
         <label for="name">Seu nome</label>
         <input id="name" type="text" autocomplete="name" placeholder="Ex.: Julio e Michelle">
@@ -164,14 +124,17 @@ footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Geo
           </div>
         </div>
         <p class="quota-line">Sua família leva pelo menos <b id="quotaText">1 cota</b>.</p>
-        <p class="hint family-hint">Cada adulto assume pelo menos 1 cota. Crianças contam apenas para o total de pessoas. Você pode levar cotas extras.</p>
       </div>
 
       <h2 id="whatTitle">O que você vai levar?</h2>
       <button class="ghost hidden" id="cancelAddBtn" type="button" style="margin:0 0 12px">Voltar sem adicionar</button>
       <p class="hint" id="listHint">Carregando a lista…</p>
-      <div class="filters" id="filters"></div>
+      <div class="filters hidden" id="filters"></div>
       <div id="items"></div>
+      <div id="reviewBox" class="panel review hidden">
+        <p class="hint" id="reviewHint"></p>
+        <div id="reviewText"></div>
+      </div>
     </section>
   </main>
 
@@ -197,12 +160,15 @@ footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Geo
   <footer><div class="rule"><span>Romanos 15:7</span></div></footer>
 </div>
 
-<div class="bar waiting-for-pick" id="quotaBar">
+<div class="bar" id="quotaBar">
   <div class="bar-in">
     <div class="progress"><i id="progressFill"></i></div>
     <div class="bar-row">
       <p id="barText"><b>0</b> de 1 cota escolhida</p>
-      <button class="cta" id="confirmBtn" type="button" disabled>Confirmar</button>
+      <div class="bar-actions">
+        <button class="backbtn hidden" id="backBtn" type="button">Voltar</button>
+        <button class="cta" id="confirmBtn" type="button" disabled>Continuar</button>
+      </div>
     </div>
   </div>
 </div>
@@ -228,7 +194,9 @@ var state = {items:FALLBACK_ITEMS,totalQuotas:45,assumedQuotas:0};
 var STANDARD_DESSERTS = ['banoffee','torta-de-limao','pudim','banana-com-sorvete','pave'];
 var people = {adults:1,children:0};
 var picks = {};
-var filter = 'Todos';
+var filter = 'Carnes';
+var STEP_CATS = ['Carnes','Acompanhamentos','Bebidas','Sobremesas'];
+var step = 0; // 0 quem vai, 1-4 categorias, 5 revisão
 var apiReady = API_URL.indexOf('http') === 0;
 var dashCode = '';
 var addingExtra = false;
@@ -285,7 +253,6 @@ function renderItems(){
 }
 function renderBar(){
   var q=addingExtra?1:quotas(), p=pickedQuotas(), left=Math.round((q-p)*100)/100;
-  document.getElementById('quotaBar').classList.toggle('waiting-for-pick',!addingExtra && p<=0);
   document.getElementById('adultsOut').textContent=people.adults;
   document.getElementById('childrenOut').textContent=people.children;
   document.getElementById('quotaText').textContent=fmt(quotas())+(quotas()===1?' cota':' cotas');
@@ -294,30 +261,68 @@ function renderBar(){
     ? '<b>'+fmt(p)+'</b> de '+fmt(q)+' cotas · faltam '+fmt(left)
     : (p>q ? '<b>'+fmt(p)+' cotas</b> · '+fmt(p-q)+' a mais, obrigado!'
            : '<b>Cota completa</b> · pode levar mais se quiser');
-  document.getElementById('confirmBtn').textContent = addingExtra?'Confirmar cota extra':'Confirmar';
-  document.getElementById('confirmBtn').disabled = !(apiReady && left<=0 && (addingExtra || document.getElementById('name').value.trim().length>=2));
+  var btn=document.getElementById('confirmBtn');
+  btn.textContent = step<5 ? 'Continuar' : (addingExtra?'Confirmar cota extra':'Confirmar');
+  if(step===0) btn.disabled = document.getElementById('name').value.trim().length<2;
+  else if(step<5) btn.disabled = false;
+  else btn.disabled = !(apiReady && left<=0 && (addingExtra || document.getElementById('name').value.trim().length>=2));
+  document.getElementById('backBtn').classList.toggle('hidden', step===0 || (addingExtra && step===1));
 }
 function renderAll(){renderFilters();renderItems();renderBar();}
 
+function renderReview(){
+  var q=addingExtra?1:quotas(), p=pickedQuotas();
+  var lines=Object.keys(picks).map(function(id){
+    var it=state.items.filter(function(i){return i.id===id;})[0];
+    return '<li>'+esc(it?it.name:id)+' — '+picks[id]+' × '+esc(it?it.unit:'')+'</li>';
+  }).join('');
+  document.getElementById('reviewHint').innerHTML = p<q
+    ? 'Faltam <b>'+fmt(q-p)+' cota(s)</b> para completar o mínimo da sua família. Volte e escolha mais um item.'
+    : 'Confira e confirme. Só depois de confirmar é que fica salvo.';
+  document.getElementById('reviewText').innerHTML =
+    (addingExtra?'':'<p><b>'+esc(document.getElementById('name').value.trim())+'</b> · '+people.adults+' adulto(s), '+people.children+' criança(s)</p>')
+    +'<p>Você vai levar <b>'+fmt(p)+' cota(s)</b>:</p>'
+    +(lines?'<ul>'+lines+'</ul>':'<p class="hint">Nenhum item escolhido ainda.</p>');
+}
+function renderStep(){
+  var who = step===0, cats = step>=1 && step<=4, review = step===5;
+  document.getElementById('stepInd').textContent='Etapa '+(step+1)+' de 6';
+  document.getElementById('whoTitle').classList.toggle('hidden',!who);
+  document.getElementById('whoHint').classList.toggle('hidden',!who);
+  document.getElementById('familyPanel').classList.toggle('hidden',!who);
+  document.getElementById('whatTitle').classList.toggle('hidden',who);
+  document.getElementById('listHint').classList.toggle('hidden',!cats);
+  document.getElementById('items').classList.toggle('hidden',!cats);
+  document.getElementById('reviewBox').classList.toggle('hidden',!review);
+  document.getElementById('cancelAddBtn').classList.toggle('hidden',!(addingExtra && cats));
+  if(cats){
+    filter=STEP_CATS[step-1];
+    document.getElementById('whatTitle').textContent=addingExtra?'Levar mais uma cota':filter;
+  }
+  if(review){
+    document.getElementById('whatTitle').textContent='Revisar e confirmar';
+    renderReview();
+  }
+  renderAll();
+  if(step>0) document.getElementById('stepInd').scrollIntoView({behavior:'smooth',block:'start'});
+}
 async function loadState(){
   if(!apiReady){
     showMsg('setupMsg','Pré-visualização: a lista ainda não está ligada ao sistema de confirmações.','err');
-    renderAll(); return;
+    renderStep(); return;
   }
   try{
     var data=await apiGet();
     if(!data.ok) throw new Error(data.error||'Erro');
-    state=data; renderAll();
+    state=data; renderStep();
   }catch(e){
     showMsg('setupMsg','Não consegui carregar a lista agora. Verifique sua internet e recarregue a página.','err');
-    renderAll();
+    renderStep();
   }
 }
 
 function showConfirmed(saved){
-  document.getElementById('whoTitle').classList.remove('hidden');
-  document.getElementById('familyPanel').classList.remove('hidden');
-  document.getElementById('whatTitle').textContent='O que você vai levar?';
+  step=0;
   document.getElementById('cancelAddBtn').classList.add('hidden');
   document.getElementById('formBox').classList.add('hidden');
   document.getElementById('quotaBar').classList.add('hidden');
@@ -349,10 +354,12 @@ document.addEventListener('click',function(ev){
   }
 });
 document.getElementById('name').addEventListener('input',renderBar);
-document.getElementById('name').addEventListener('focus',function(){document.getElementById('quotaBar').classList.add('editing-name');});
-document.getElementById('name').addEventListener('blur',function(){document.getElementById('quotaBar').classList.remove('editing-name');});
 
+document.getElementById('backBtn').addEventListener('click',function(){
+  if(step>0){ step--; renderStep(); }
+});
 document.getElementById('confirmBtn').addEventListener('click',async function(){
+  if(step<5){ step++; renderStep(); return; }
   var btn=this; btn.disabled=true; btn.textContent='Confirmando…';
   showMsg('setupMsg','','');
   try{
@@ -379,19 +386,14 @@ document.getElementById('confirmBtn').addEventListener('click',async function(){
 });
 document.getElementById('addMoreBtn').addEventListener('click',async function(){
   await loadState();
-  addingExtra=true; picks={};
+  addingExtra=true; picks={}; step=1;
   document.getElementById('confirmedBox').classList.remove('show');
   document.getElementById('formBox').classList.remove('hidden');
   document.getElementById('quotaBar').classList.remove('hidden');
-  document.getElementById('whoTitle').classList.add('hidden');
-  document.getElementById('familyPanel').classList.add('hidden');
-  document.getElementById('whatTitle').textContent='Levar mais uma cota';
-  document.getElementById('cancelAddBtn').classList.remove('hidden');
-  renderAll();
-  document.getElementById('whatTitle').scrollIntoView({behavior:'smooth'});
+  renderStep();
 });
 document.getElementById('cancelAddBtn').addEventListener('click',function(){
-  addingExtra=false; picks={};
+  addingExtra=false; picks={}; step=0;
   var saved=JSON.parse(localStorage.getItem('comunhaoVirada')||'null');
   if(saved) showConfirmed(saved);
 });
@@ -402,11 +404,11 @@ document.getElementById('cancelBtn').addEventListener('click',async function(){
     var data=await apiPost({action:'cancel',token:saved.token});
     if(!data.ok) throw new Error(data.error||'Não foi possível cancelar.');
     localStorage.removeItem('comunhaoVirada');
-    state=data.state; picks={};
+    state=data.state; picks={}; step=0;
     document.getElementById('confirmedBox').classList.remove('show');
     document.getElementById('formBox').classList.remove('hidden');
     document.getElementById('quotaBar').classList.remove('hidden');
-    renderAll();
+    renderStep();
   }catch(e){showMsg('setupMsg',e.message,'err');}
 });
 
