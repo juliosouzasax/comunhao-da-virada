@@ -80,6 +80,26 @@ input:focus{border-color:var(--gold)}
 .bar-actions{display:flex;gap:10px}
 footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;margin-top:38px;line-height:1.6}footer .rule{display:flex;align-items:center;gap:16px;justify-content:center}footer .rule:before,footer .rule:after{content:'';height:1px;flex:1;background:var(--line)}
 @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:639px){
+  .hero{padding:16px 18px 14px;background-position:center 58%}
+  .eyebrow{font-size:10px;letter-spacing:.28em}
+  .hero .rule:before,.hero .rule:after{width:34px}
+  h1{font-size:42px;margin:8px 0 0;line-height:.95}
+  .year{font-size:19px;margin:2px 0 0}
+  .phrase{font-size:19px;margin:3px 0 10px}
+  .meta-lines{font-size:14px;line-height:1.35}
+  .meta-lines div{margin:3px 0;gap:9px}
+  .meta-lines svg{width:18px;height:18px}
+  .meta-lines small{display:inline;font-size:13px;margin-left:6px}
+  .step-ind{margin:16px 0 0}
+  h2{font-size:30px;margin:4px 0 4px}
+  .hint{font-size:13px;margin-bottom:10px}
+  .panel{padding:16px 14px}
+  .people{margin-top:10px}
+  .quota-line{margin-top:12px;padding-top:10px;font-size:20px}
+  .bar{padding-top:9px}
+  .progress{margin-bottom:7px}
+}
 </style>
 </head>
 <body>
@@ -109,7 +129,7 @@ footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Geo
     <section id="formBox">
       <p class="step-ind" id="stepInd">Etapa 1 de 6</p>
       <h2 id="whoTitle">Quem vai?</h2>
-      <p class="hint" id="whoHint">Informe sua família antes de escolher. Somente adultos assumem cotas: <b>1 adulto = pelo menos 1 cota</b>. Crianças não contam para as cotas, só para sabermos quantas pessoas vêm. Se quiser, pode levar mais cotas do que o número de adultos.</p>
+      <p class="hint" id="whoHint"><b>1 adulto = pelo menos 1 cota.</b> Crianças só para contagem. Pode levar mais se quiser.</p>
       <div class="panel" id="familyPanel">
         <label for="name">Seu nome</label>
         <input id="name" type="text" autocomplete="name" placeholder="Ex.: Julio e Michelle">
