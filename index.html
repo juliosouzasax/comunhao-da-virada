@@ -76,6 +76,52 @@ input:focus{border-color:var(--gold)}
 .hidden{display:none!important}
 footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;margin-top:38px;line-height:1.6}footer .rule{display:flex;align-items:center;gap:16px;justify-content:center}footer .rule:before,footer .rule:after{content:'';height:1px;flex:1;background:var(--line)}
 @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+/* Mobile: deixe o cadastro aparecer logo na primeira tela. */
+.family-hint{margin:10px 0 0;text-align:center}
+#name{scroll-margin:20px}
+.people>div{min-width:0}
+@media(max-width:639px){
+  .wrap{padding:0 max(12px,env(safe-area-inset-left)) calc(104px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right))}
+  .hero{margin-left:calc(-1 * max(12px,env(safe-area-inset-left)));margin-right:calc(-1 * max(12px,env(safe-area-inset-right)));padding:calc(15px + env(safe-area-inset-top)) 16px 14px;background-position:center 55%}
+  .hero .rule{gap:9px}
+  .hero .rule:before,.hero .rule:after{width:22px;flex:0 1 22px}
+  .eyebrow{font-size:10px;letter-spacing:.18em}
+  h1{font-size:clamp(37px,11vw,49px);line-height:.92;margin:8px 0 3px}
+  .year{font-size:21px;letter-spacing:.17em;margin:4px 0 0}
+  .phrase{font-size:19px;margin:5px 0 8px}
+  .meta-lines{font-size:13px;line-height:1.4}
+  .meta-lines div{gap:7px;margin:4px 0}
+  .meta-lines svg{width:17px;height:17px;margin-top:1px}
+  .meta-lines small{font-size:12px}
+  h2{font-size:30px;line-height:1.1;margin:18px 0 10px}
+  .panel{padding:14px 12px;border-radius:15px}
+  label{font-size:14px;margin-bottom:6px}
+  input[type=text],input[type=password]{min-height:48px;padding:12px;font-size:16px}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .stepper{padding:4px 3px;gap:0}
+  .stepper button{flex:0 0 44px}
+  .stepper output{min-width:24px;font-size:18px}
+  .quota-line{margin-top:12px;padding-top:10px;font-size:20px}
+  .family-hint{font-size:12px;line-height:1.45;margin-top:6px}
+  .bar{z-index:5;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .bar.waiting-for-pick,.bar.editing-name{display:none}
+  .bar .progress{height:5px;margin-bottom:7px}
+  .bar-row{gap:8px}
+  .bar-row p{min-width:0;font-size:12px;line-height:1.4}
+  .bar .cta{font-size:15px;padding:12px 15px;min-height:44px;white-space:normal}
+  .item-top>div:first-child{min-width:0}
+  .slots{white-space:normal;text-align:right;max-width:44%}
+  .pick{gap:8px}
+  .qty{flex-shrink:0;gap:6px}
+  .qty button{width:44px;height:44px}
+  .filters button{min-height:44px}
+}
+@media(max-width:359px){
+  .hero{padding-left:12px;padding-right:12px}
+  .phrase{font-size:17px}
+  .meta-lines{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -104,7 +150,6 @@ footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Geo
 
     <section id="formBox">
       <h2 id="whoTitle">Quem vai?</h2>
-      <p class="hint">Informe sua família antes de escolher. Somente adultos assumem cotas: <b>1 adulto = pelo menos 1 cota</b>. Crianças não contam para as cotas, só para sabermos quantas pessoas vêm. Se quiser, pode levar mais cotas do que o número de adultos.</p>
       <div class="panel" id="familyPanel">
         <label for="name">Seu nome</label>
         <input id="name" type="text" autocomplete="name" placeholder="Ex.: Julio e Michelle">
@@ -119,6 +164,7 @@ footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Geo
           </div>
         </div>
         <p class="quota-line">Sua família leva pelo menos <b id="quotaText">1 cota</b>.</p>
+        <p class="hint family-hint">Cada adulto assume pelo menos 1 cota. Crianças contam apenas para o total de pessoas. Você pode levar cotas extras.</p>
       </div>
 
       <h2 id="whatTitle">O que você vai levar?</h2>
@@ -151,7 +197,7 @@ footer{text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Geo
   <footer><div class="rule"><span>Romanos 15:7</span></div></footer>
 </div>
 
-<div class="bar" id="quotaBar">
+<div class="bar waiting-for-pick" id="quotaBar">
   <div class="bar-in">
     <div class="progress"><i id="progressFill"></i></div>
     <div class="bar-row">
@@ -239,6 +285,7 @@ function renderItems(){
 }
 function renderBar(){
   var q=addingExtra?1:quotas(), p=pickedQuotas(), left=Math.round((q-p)*100)/100;
+  document.getElementById('quotaBar').classList.toggle('waiting-for-pick',!addingExtra && p<=0);
   document.getElementById('adultsOut').textContent=people.adults;
   document.getElementById('childrenOut').textContent=people.children;
   document.getElementById('quotaText').textContent=fmt(quotas())+(quotas()===1?' cota':' cotas');
@@ -302,6 +349,8 @@ document.addEventListener('click',function(ev){
   }
 });
 document.getElementById('name').addEventListener('input',renderBar);
+document.getElementById('name').addEventListener('focus',function(){document.getElementById('quotaBar').classList.add('editing-name');});
+document.getElementById('name').addEventListener('blur',function(){document.getElementById('quotaBar').classList.remove('editing-name');});
 
 document.getElementById('confirmBtn').addEventListener('click',async function(){
   var btn=this; btn.disabled=true; btn.textContent='Confirmando…';
