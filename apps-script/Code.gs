@@ -250,7 +250,7 @@ globalThis.ComunhaoApp = (function () {
       totals.adults += s.adults; totals.children += s.children;
       totals.people += s.adults + s.children; totals.quotas += s.quotas;
       return {
-        name: s.name, adults: s.adults, children: s.children, quotas: s.quotas,
+        id: s.id, name: s.name, adults: s.adults, children: s.children, quotas: s.quotas,
         items: Object.keys(s.picks).map(function (id) {
           var it = itemById_(id);
           return { id: id, name: it ? it.name : id, unit: it ? it.unit : '', qty: s.picks[id] };
@@ -259,6 +259,31 @@ globalThis.ComunhaoApp = (function () {
     });
     totals.quotas = round2_(totals.quotas);
     return { ok: true, totalQuotas: TOTAL_QUOTAS, totals: totals, families: families, state: buildState_() };
+  }
+
+  function adminRemove_(payload) {
+    var cache = CacheService.getScriptCache();
+    var attempts = Number(cache.get('dashboard_attempts') || 0);
+    if (attempts >= 10) return fail_('Muitas tentativas. Aguarde alguns minutos e tente de novo.');
+    if (sha256_(String(payload.code || '')) !== DASHBOARD_CODE_HASH) {
+      cache.put('dashboard_attempts', String(attempts + 1), 600);
+      return fail_('Código incorreto.');
+    }
+    var id = String(payload.id || '');
+    var lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      var signups = readSignups_();
+      for (var i = 0; i < signups.length; i++) {
+        if (signups[i].id === id && !signups[i].cancelledAt) {
+          sheet_().getRange(signups[i].row, 9).setValue(new Date().toISOString());
+          return dashboard_(payload);
+        }
+      }
+      return fail_('Confirmação não encontrada ou já removida.');
+    } finally {
+      lock.releaseLock();
+    }
   }
 
   function doGet(e) {
@@ -272,6 +297,7 @@ globalThis.ComunhaoApp = (function () {
       if (payload.action === 'add') return json_(add_(payload));
       if (payload.action === 'cancel') return json_(cancel_(payload));
       if (payload.action === 'dashboard') return json_(dashboard_(payload));
+      if (payload.action === 'adminRemove') return json_(adminRemove_(payload));
       if (payload.action === 'state') return json_(buildState_());
       return json_(fail_('Ação inválida.'));
     } catch (err) {
